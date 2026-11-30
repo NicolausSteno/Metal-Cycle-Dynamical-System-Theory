@@ -4,7 +4,7 @@ Code for the analytical solution and sensitivity analysis of the ODE model of
 anthropogenic metal cycles, with Erlang product-lifetime distributions. It
 accompanies **Chapter 4, "Dynamics of metal circularity: stability,
 oscillations and resource conservation in the global copper cycle"**, of the
-PhD thesis of Nicola Gambaro (Imperial College London), and its appendices.
+PhD thesis of Nicola Gambaro (Imperial College London), and its Appendices E–K.
 
 The chapter treats the copper cycle as a linear system of ODEs,
 ds/dt = A s + b, in which a single transfer matrix A gives both the
@@ -19,8 +19,9 @@ fitted to the product lifetimes of Glöser et al. (2013).
 
 | File | What it does |
 |---|---|
-| `NumPy_Analytical_ODE_Solver.ipynb` | Python. Cell 1 solves the basic eight-stock system analytically by eigendecomposition and plots s₁–s₈. Cell 2 builds the coefficient matrix of the SOA system and computes its eigenvalues; cells 3–4 print the eigenvalues and eigenvectors. Cell 5 builds the SOA model with an exponential, mixed-exponential or Erlang in-use stock, solves it by matrix exponential and draws the lifetime-comparison figures. |
+| `NumPy_Analytical_ODE_Solver.ipynb` | Python. Cell 1 solves the calibrated SOA system (the accelerator coupled to the eight stocks) analytically by eigendecomposition and plots s₁–s₈. Cell 2 rebuilds the SOA coefficient matrix at alternative accelerator parameters (β = 0.008, ρ = 6, b = 0.8) and computes its eigenvalues; cells 3–4 print the eigenvalues and eigenvectors. Cell 5 builds the SOA model with an exponential, mixed-exponential or Erlang in-use stock, solves it by matrix exponential and draws the lifetime-comparison figures. |
 | `sens_analysis.nb` | Mathematica 13.3. Dynamic sensitivity analysis of the basic and SOA systems: preliminaries, sensitivity analysis and the SOA system, with the tables reported in the chapter and its appendices. |
+| `soa_spectrum_checks.py` | Python. Spectrum checks quoted in Chapter 4: the calibrated SOA matrix is block triangular, so the oscillatory pair −0.060 ± 0.334i is that of the accelerator alone; raising γ from 0.3 to 0.6 shortens the period from 26.4 to 18.8 years; substituting the Chapter 3 estimates of α₃, α₈ and α₉ leaves the pair and the slowest mode (−0.010 yr⁻¹, the terminal slag and landfill stocks) unchanged. Prints to the console. |
 | `distributions.py` | Python. Reconstructs the aggregate and sectoral lifetime distributions of Glöser et al. (2013), fits the fixed-exponential, mixed-exponential and Erlang (n = 5, 33) representations, and writes the two distribution figures and the fit errors. |
 | `subsector_weights_lifetimes.csv` | Sectoral lifetimes τ and σ (Glöser et al. 2013, SI Table S4) with the inflow weights used for the sectoral distribution |
 | `reconstructed_use1985_shares.csv` | Broad-sector shares of copper use in 1985, digitised from Glöser et al. (2013), Figure 3 |
@@ -56,7 +57,8 @@ python /path/to/Metal-Cycle-Dynamical-System-Theory/distributions.py
 ```
 
 Open the notebook with Jupyter and run the cells in order; cell 5 saves its
-figures to the working directory.
+figures to the working directory. `python soa_spectrum_checks.py` needs only
+NumPy and writes nothing.
 
 ## Data
 
